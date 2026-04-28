@@ -235,3 +235,4 @@ const AdminSidebar = ({ onLinkClick, onToggle, isCollapsed = false, onLogoClick 
 
 export default AdminSidebar;
 
+console.log("check change");
