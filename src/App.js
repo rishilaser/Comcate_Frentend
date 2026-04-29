@@ -16,6 +16,7 @@ import AdminLayout from './components/layout/AdminLayout';
 const Home = lazy(() => import('./pages/Home'));
 const SignUp = lazy(() => import('./pages/auth/SignUp'));
 const Login = lazy(() => import('./pages/auth/Login'));
+const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const NewInquiry = lazy(() => import('./pages/inquiry/NewInquiry'));
 const InquiryList = lazy(() => import('./pages/inquiry/InquiryList'));
@@ -30,6 +31,7 @@ const ComponentManagerPage = lazy(() => import('./pages/ComponentManagerPage'));
 const ComponentManagerDetail = lazy(() => import('./pages/ComponentManagerDetail'));
 const QuotationResponse = lazy(() => import('./pages/inquiry/QuotationResponse'));
 const QuotationPayment = lazy(() => import('./pages/payment/QuotationPayment'));
+const PaymentThankYouRedirect = lazy(() => import('./pages/payment/PaymentThankYouRedirect'));
 const OrderManagement = lazy(() => import('./pages/order/OrderManagement'));
 const ServiceContact = lazy(() => import('./pages/ServiceContact'));
 const About = lazy(() => import('./pages/About'));
@@ -97,7 +99,10 @@ const LEGAL_POLICY_PATHS = new Set([
 // Layout Component
 const Layout = ({ children, isInternal = false }) => {
   const location = useLocation();
-  const isAuthPage = location.pathname === '/login' || location.pathname === '/signup';
+  const isAuthPage =
+    location.pathname === '/login' ||
+    location.pathname === '/signup' ||
+    location.pathname === '/forgot-password';
   const isAdminPage = location.pathname.startsWith('/admin/') ||
     location.pathname.startsWith('/component-manager');
   const isLegalPolicyPage = LEGAL_POLICY_PATHS.has(location.pathname);
@@ -198,6 +203,13 @@ function App() {
                         </Layout>
                       </PublicRoute>
                     } />
+                    <Route path="/forgot-password" element={
+                      <PublicRoute>
+                        <Layout>
+                          <ForgotPassword />
+                        </Layout>
+                      </PublicRoute>
+                    } />
 
                     {/* Protected Routes */}
                     <Route path="/dashboard" element={
@@ -251,6 +263,13 @@ function App() {
                       <ProtectedRoute>
                         <AdminLayout>
                           <QuotationPayment />
+                        </AdminLayout>
+                      </ProtectedRoute>
+                    } />
+                    <Route path="/payment/thank-you" element={
+                      <ProtectedRoute>
+                        <AdminLayout>
+                          <PaymentThankYouRedirect />
                         </AdminLayout>
                       </ProtectedRoute>
                     } />

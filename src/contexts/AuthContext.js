@@ -37,7 +37,7 @@ export const AuthProvider = ({ children }) => {
 
   const fetchUserProfile = async () => {
     try {
-      console.log('Fetching user profile with token:', token);
+      // console.log('Fetching user profile with token:', token);
 
       // Validate token before making request
       if (!tokenUtils.isValidToken(token)) {

@@ -181,6 +181,10 @@ export const authAPI = {
   logout: () => api.post('/auth/logout'),
   getProfile: () => api.get('/auth/profile'),
   updateProfile: (data) => api.put('/auth/profile', data),
+  forgotPasswordSendOtp: (email) => api.post('/auth/forgot-password/send-otp', { email }),
+  forgotPasswordVerifyOtp: (email, otp) => api.post('/auth/forgot-password/verify-otp', { email, otp }),
+  forgotPasswordReset: (email, otp, newPassword) =>
+    api.post('/auth/forgot-password/reset', { email, otp, newPassword })
 };
 
 // Inquiry API
@@ -388,7 +392,13 @@ export const paymentAPI = {
   // Razorpay Payment Methods
   createOrder: (data) => api.post('/payment/create-order', data),
   verifyPayment: (data) => api.post('/payment/verify', data),
-  refundPayment: (data) => api.post('/payment/refund', data)
+  refundPayment: (data) => api.post('/payment/refund', data),
+
+  // Zoho Checkout
+  initZohoCheckoutPayment: (quotationId) => api.post('/zoho/init', { quotationId }),
+
+  // Zoho Hosted Payment Link
+  createZohoPaymentLink: (quotationId) => api.post('/zoho/payment-link', { quotationId })
 };
 
 // Admin API
